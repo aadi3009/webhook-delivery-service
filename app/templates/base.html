@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Webhook Delivery Service</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 24px;
+            background: #f7f7f7;
+        }
+
+        nav {
+            margin-bottom: 24px;
+        }
+
+        nav a {
+            margin-right: 16px;
+            text-decoration: none;
+            color: #1a5fb4;
+            font-weight: bold;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            background: white;
+            margin-bottom: 24px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            vertical-align: top;
+            text-align: left;
+        }
+
+        th {
+            background: #efefef;
+        }
+
+        pre {
+            background: #222;
+            color: #eee;
+            padding: 12px;
+            overflow-x: auto;
+        }
+
+        .status-delivered {
+            color: green;
+            font-weight: bold;
+        }
+
+        .status-failed {
+            color: red;
+            font-weight: bold;
+        }
+
+        .status-retrying {
+            color: orange;
+            font-weight: bold;
+        }
+
+        .status-pending {
+            color: #1a5fb4;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 6px 12px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/dashboard/events">Events</a>
+        <a href="/dashboard/subscriptions">Subscriptions</a>
+        <a href="/docs">API Docs</a>
+    </nav>
+
+    {% block content %}{% endblock %}
+</body>
+</html>

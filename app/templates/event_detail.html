@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Event Detail</h1>
+
+<h2>Event</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <td>{{ event.id }}</td>
+    </tr>
+    <tr>
+        <th>Type</th>
+        <td>{{ event.event_type }}</td>
+    </tr>
+    <tr>
+        <th>Created At</th>
+        <td>{{ event.created_at }}</td>
+    </tr>
+    <tr>
+        <th>Payload</th>
+        <td><pre>{{ event.payload }}</pre></td>
+    </tr>
+</table>
+
+<h2>Deliveries</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Delivery ID</th>
+            <th>Target URL</th>
+            <th>Filter</th>
+            <th>Status</th>
+            <th>Attempt Count</th>
+            <th>Last Status Code</th>
+            <th>Last Error</th>
+            <th>Next Attempt At</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for delivery in deliveries %}
+        <tr>
+            <td>{{ delivery.id }}</td>
+            <td>{{ delivery.target_url }}</td>
+            <td>{{ delivery.event_filter }}</td>
+            <td class="status-{{ delivery.status }}">{{ delivery.status }}</td>
+            <td>{{ delivery.attempt_count }}</td>
+            <td>{{ delivery.last_status_code }}</td>
+            <td>{{ delivery.last_error }}</td>
+            <td>{{ delivery.next_attempt_at }}</td>
+            <td>
+                {% if delivery.status in ["failed", "retrying"] %}
+                <form method="post" action="/dashboard/deliveries/{{ delivery.id }}/retry?event_id={{ event.id }}">
+                    <button type="submit">Retry</button>
+                </form>
+                {% else %}
+                -
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% if deliveries|length == 0 %}
+<p>No deliveries created for this event.</p>
+{% endif %}
+
+<h2>Delivery Attempts</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Attempt ID</th>
+            <th>Delivery ID</th>
+            <th>Attempt Number</th>
+            <th>Status Code</th>
+            <th>Success</th>
+            <th>Error</th>
+            <th>Attempted At</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for attempt in attempts %}
+        <tr>
+            <td>{{ attempt.id }}</td>
+            <td>{{ attempt.delivery_id }}</td>
+            <td>{{ attempt.attempt_number }}</td>
+            <td>{{ attempt.status_code }}</td>
+            <td>{{ "Yes" if attempt.success else "No" }}</td>
+            <td>{{ attempt.error }}</td>
+            <td>{{ attempt.attempted_at }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% if attempts|length == 0 %}
+<p>No attempts recorded yet.</p>
+{% endif %}
+{% endblock %}
